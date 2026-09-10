@@ -1,0 +1,28 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+# Ignore Kotlin plugin data
+.kotlin
+
+build/
+bin/
+out/
+*.class
+*.jar
+
+buildOutput/
+
+.classpath
+.project
+.settings/
+.metadata/
+
+.idea/
+*.iml
+.vscode/
+
+Thumbs.db
+.DS_Store
