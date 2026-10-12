@@ -32,3 +32,14 @@ publish:
     - gradle publish
   only:
     - main
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r build/reports/tests/test/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
