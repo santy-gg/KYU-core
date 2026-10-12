@@ -15,6 +15,7 @@ cache:
 stages:
   - build
   - publish
+  - deploy
 
 build:
   stage: build
