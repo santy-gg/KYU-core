@@ -1,22 +1,22 @@
 package model;
 
 import model.EstrategiaDespacho;
-import java.util.List;
+import java.util.Collection;
 
 public class SelectorEstrategia {
 
-    public EstrategiaDespacho seleccionarEstrategia(String criterio, List<EstrategiaDespacho> estrategias) {
-        if (estrategias == null || estrategias.isEmpty()) {
-            throw new IllegalStateException("No hay estrategias de despacho disponibles");
-        }
-
-        for (EstrategiaDespacho estrategia : estrategias) {
-            if (estrategia.getNombre().equalsIgnoreCase(criterio)) {
-                return estrategia;
+	public EstrategiaDespacho seleccionarEstrategia(String criterio, Collection<EstrategiaDespacho> estrategias) {
+        if (estrategias != null) {
+            for (EstrategiaDespacho estrategia : estrategias) {
+                if (estrategia.getNombre().equalsIgnoreCase(criterio)) {
+                    return estrategia;
+                }
+            }
+            if (!estrategias.isEmpty()) {
+                return estrategias.iterator().next();
             }
         }
-
-        // Si no coincide o no se especificó criterio, toma la primera disponible
-        return estrategias.get(0);
+        // Fallback en caso de que no haya plugins cargados todavía
+        return new EstrategiaDirecta();
     }
 }

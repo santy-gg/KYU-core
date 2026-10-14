@@ -54,12 +54,12 @@ public class KYU {
         notifyObservers();
         return Collections.unmodifiableList(new ArrayList<>(turnos));
     }
-
+    
     public void registrarRecurso(String idRecurso) {
         coordinador.registrarRecurso(idRecurso);
         notifyObservers();
     }
-
+    
     public List<Turno> getTurnosEnEspera() {
         return Collections.unmodifiableList(turnos);
     }

@@ -3,13 +3,21 @@ package model;
 import model.KYU;
 import model.CoordinadorDespacho;
 import model.EstrategiaDespacho;
-import java.io.FileInputStream;
+import model.EstrategiaDirecta;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.HashSet;
 import java.util.Properties;
+import java.util.Set;
 
 public class KyuFactory {
+	
+	public static final String DEFAULT_CONFIG_PATH = "config.properties";
+    public static final String DEFAULT_DISCOVERY_PATH = "plugins";
+    
     private final EstrategiaDiscoverer discoverer;
     private final SelectorEstrategia selector;
 
@@ -18,28 +26,59 @@ public class KyuFactory {
         this.selector = new SelectorEstrategia();
     }
 
-    public KYU create(String rutaConfig) {
-        Properties config = loadConfig(rutaConfig);
-        String rutaPlugins = config.getProperty("plugins.path", "");
-        String criterio = config.getProperty("estrategia.criterio", "DIRECTA");
+    public KYU create() throws FileNotFoundException, IllegalArgumentException {
+        return create(null);
+    }
+    
+    public KYU create(String propertiesPath) throws FileNotFoundException, IllegalArgumentException {
+        Properties cfg = loadConfig(propertiesPath);
 
-        List<EstrategiaDespacho> estrategias = discoverer.discover(rutaPlugins);
+        String pluginsPath = cfg.getProperty("discoveryPath", DEFAULT_DISCOVERY_PATH);
+        String criterio = cfg.getProperty("estrategia.criterio", "DIRECTA");
+
+        Set<EstrategiaDespacho> estrategias = new HashSet<>();
+        try {
+            estrategias.addAll(discoverer.discover(pluginsPath));
+        } catch (FileNotFoundException e) {
+            estrategias.add(new EstrategiaDirecta());
+        }
+
         EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, estrategias);
-
         CoordinadorDespacho coordinador = new CoordinadorDespacho(estrategiaElegida);
+
         return new KYU(coordinador);
     }
 
-    private Properties loadConfig(String rutaConfig) {
-        Properties properties = new Properties();
-        if (rutaConfig != null && !rutaConfig.isBlank()) {
-            try (InputStream input = new FileInputStream(rutaConfig)) {
-                properties.load(input);
-            } catch (IOException e) {
-                // Si no existe el archivo físico en esta corrida, se utilizan valores por defecto
-                properties.setProperty("estrategia.criterio", "DIRECTA");
+    static Properties loadConfig(String propertiesPath)
+            throws FileNotFoundException, IllegalArgumentException {
+        Properties result = new Properties();
+
+        if (propertiesPath == null) {
+            if (Files.isRegularFile(Paths.get(DEFAULT_CONFIG_PATH))) {
+                propertiesPath = DEFAULT_CONFIG_PATH;
+            } else {
+                result.setProperty("discoveryPath", DEFAULT_DISCOVERY_PATH);
+                return result;
             }
         }
-        return properties;
+
+        if (Files.isDirectory(Paths.get(propertiesPath))) {
+            result.setProperty("discoveryPath", propertiesPath);
+            return result;
+        }
+
+        if (Files.exists(Paths.get(propertiesPath)) && !propertiesPath.endsWith(".properties")) {
+            throw new IllegalArgumentException(propertiesPath);
+        }
+
+        try (FileReader reader = new FileReader(propertiesPath)) {
+            result.load(reader);
+        } catch (FileNotFoundException e) {
+            throw e;
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return result;
     }
 }
