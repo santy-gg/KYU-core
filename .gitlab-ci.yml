@@ -15,6 +15,7 @@ cache:
 stages:
   - build
   - publish
+  - deploy
 
 build:
   stage: build
@@ -23,11 +24,23 @@ build:
   artifacts:
     paths:
       - build/libs/*.jar
+      - build/distributions/*.zip
       - build/reports/tests/test/
 
 publish:
   stage: publish
   script:
     - gradle publish
+  only:
+    - main
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r build/reports/tests/test/* public/
+  artifacts:
+    paths:
+      - public
   only:
     - main
