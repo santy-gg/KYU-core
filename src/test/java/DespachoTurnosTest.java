@@ -1,7 +1,7 @@
 import model.CoordinadorDespacho;
+
 import model.Recurso;
 import model.Turno;
-import model.EstrategiaDirecta;
 import model.KYU;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -18,10 +18,7 @@ public class DespachoTurnosTest {
 
     @BeforeEach
     void setUp() {
-        // Escenario del documento:
-        // turnos = {T1, T2, T3}
-        // kyu = con la lista de turnos [T1, T2, T3]
-        // recursos = {R1, R2} (ambos disponibles y registrados en el coordinador)
+
         coordinador = new CoordinadorDespacho(new EstrategiaDirecta());
         kyu = new KYU(coordinador);
 

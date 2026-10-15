@@ -3,7 +3,7 @@ package model;
 import model.KYU;
 import model.CoordinadorDespacho;
 import model.EstrategiaDespacho;
-import model.EstrategiaDirecta;
+
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
@@ -37,11 +37,8 @@ public class KyuFactory {
         String criterio = cfg.getProperty("estrategia.criterio", "DIRECTA");
 
         Set<EstrategiaDespacho> estrategias = new HashSet<>();
-        try {
-            estrategias.addAll(discoverer.discover(pluginsPath));
-        } catch (FileNotFoundException e) {
-            estrategias.add(new EstrategiaDirecta());
-        }
+           estrategias.addAll(discoverer.discover(pluginsPath));
+       
 
         EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, estrategias);
         CoordinadorDespacho coordinador = new CoordinadorDespacho(estrategiaElegida);

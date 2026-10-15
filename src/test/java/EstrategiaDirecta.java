@@ -1,12 +1,9 @@
-package model;
-
+import model.EstrategiaDespacho;
 import model.Recurso;
 import model.Turno;
 import java.util.List;
 
-/**
- * Estrategia por defecto: asigna al primer recurso que se encuentre disponible.
- */
+
 public class EstrategiaDirecta implements EstrategiaDespacho {
 
     public static final String NOMBRE = "DIRECTA";
