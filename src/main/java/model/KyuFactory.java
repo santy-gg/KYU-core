@@ -27,10 +27,10 @@ public class KyuFactory {
     }
 
     public KYU create() throws FileNotFoundException, IllegalArgumentException {
-        return create(null);
+        return create(null, null);
     }
     
-    public KYU create(String propertiesPath) throws FileNotFoundException, IllegalArgumentException {
+    public KYU create(String propertiesPath, CoordinadorDespacho coordinador) throws FileNotFoundException, IllegalArgumentException {
         Properties cfg = loadConfig(propertiesPath);
 
         String pluginsPath = cfg.getProperty("discoveryPath", DEFAULT_DISCOVERY_PATH);
@@ -41,7 +41,7 @@ public class KyuFactory {
        
 
         EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, estrategias);
-        CoordinadorDespacho coordinador = new CoordinadorDespacho(estrategiaElegida);
+        coordinador.setEstrategia(estrategiaElegida);
 
         return new KYU(coordinador);
     }

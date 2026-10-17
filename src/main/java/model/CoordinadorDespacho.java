@@ -6,13 +6,19 @@ import java.util.*;
 public class CoordinadorDespacho {
     private final List<Recurso> recursos;
     private final Map<Recurso, Turno> asignaciones;
-    private final EstrategiaDespacho estrategia;
+    private EstrategiaDespacho estrategia;
     private final List<Observer> observers;
     
 
     public CoordinadorDespacho(EstrategiaDespacho estrategia) {
-        this.estrategia = Objects.requireNonNull(estrategia, "La estrategia no puede ser nula");
+        this.estrategia = estrategia;
         this.recursos = new ArrayList<>();
+        this.asignaciones = new HashMap<>();
+        this.observers = new ArrayList<>();
+    }
+    
+    public CoordinadorDespacho() {
+    	this.recursos = new ArrayList<>();
         this.asignaciones = new HashMap<>();
         this.observers = new ArrayList<>();
     }
@@ -75,5 +81,9 @@ public class CoordinadorDespacho {
 
     public EstrategiaDespacho getEstrategia() {
         return estrategia;
+    }
+    
+    public void setEstrategia(EstrategiaDespacho estrategia) {
+        this.estrategia = estrategia;
     }
 }
