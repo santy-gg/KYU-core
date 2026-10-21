@@ -19,29 +19,21 @@ public class KyuFactory {
     public static final String DEFAULT_DISCOVERY_PATH = "plugins";
     
     private final EstrategiaDiscoverer discoverer;
-    private final SelectorEstrategia selector;
 
     public KyuFactory() {
         this.discoverer = new EstrategiaDiscoverer();
-        this.selector = new SelectorEstrategia();
     }
 
     public KYU create() throws FileNotFoundException, IllegalArgumentException {
-        return create(null, null);
+        return create(DEFAULT_CONFIG_PATH, null);
     }
     
     public KYU create(String propertiesPath, CoordinadorDespacho coordinador) throws FileNotFoundException, IllegalArgumentException {
         Properties cfg = loadConfig(propertiesPath);
 
         String pluginsPath = cfg.getProperty("discoveryPath", DEFAULT_DISCOVERY_PATH);
-        String criterio = cfg.getProperty("estrategia.criterio", "DIRECTA");
-
-        Set<EstrategiaDespacho> estrategias = new HashSet<>();
-           estrategias.addAll(discoverer.discover(pluginsPath));
-       
-
-        EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, estrategias);
-        coordinador.setEstrategia(estrategiaElegida);
+        Set<EstrategiaDespacho> estrategias = new HashSet<>(discoverer.discover(pluginsPath));
+        coordinador.registrarEstrategiasDisponibles(estrategias);
 
         return new KYU(coordinador);
     }
