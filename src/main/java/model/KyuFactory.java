@@ -24,11 +24,11 @@ public class KyuFactory {
         this.discoverer = new EstrategiaDiscoverer();
     }
 
-    public KYU create() throws FileNotFoundException, IllegalArgumentException {
-        return create(DEFAULT_CONFIG_PATH, null);
+    public KYU createKyu() throws FileNotFoundException, IllegalArgumentException {
+        return createKyu(DEFAULT_CONFIG_PATH, null);
     }
     
-    public KYU create(String propertiesPath, CoordinadorDespacho coordinador) throws FileNotFoundException, IllegalArgumentException {
+    public KYU createKyu(String propertiesPath, CoordinadorDespacho coordinador) throws FileNotFoundException, IllegalArgumentException {
         Properties cfg = loadConfig(propertiesPath);
 
         String pluginsPath = cfg.getProperty("discoveryPath", DEFAULT_DISCOVERY_PATH);

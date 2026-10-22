@@ -22,7 +22,7 @@ public class Inicializador {
         cargarRecursos(rutaRecursos, coordinador);
 
         KyuFactory factory = new KyuFactory();
-        KYU kyu = factory.create(rutaConfig, coordinador);
+        KYU kyu = factory.createKyu(rutaConfig, coordinador);
 
         String criterio = leerCriterio(rutaEstrategia);
         SelectorEstrategia selector = new SelectorEstrategia();
