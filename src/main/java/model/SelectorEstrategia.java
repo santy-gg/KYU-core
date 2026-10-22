@@ -13,8 +13,5 @@ public class SelectorEstrategia {
                 }
             }
 			return null;
-            
-        // Fallback en caso de que no haya plugins cargados todavía
-        //return new EstrategiaDirecta();
     }
 }
