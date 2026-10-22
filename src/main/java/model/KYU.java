@@ -44,15 +44,23 @@ public class KYU {
     }
 
     public List<Turno> despachar() {
-        if (!turnos.isEmpty()) {
-            Turno primerTurno = turnos.get(0);
-            boolean asignado = coordinador.asignar(primerTurno);
-            if (asignado) {
-                turnos.remove(primerTurno);
-            }
+        if (turnos.isEmpty()) {
+            return Collections.unmodifiableList(turnos);
         }
-        notifyObservers();
-        return Collections.unmodifiableList(new ArrayList<>(turnos));
+
+        Turno turnoActual = turnos.get(0);
+        try {
+            boolean asignado = coordinador.asignar(turnoActual);
+            if (asignado) {
+                turnos.remove(0);
+                notifyObservers();
+            }
+        } catch (TurnoRechazadoException e) {
+            turnos.remove(0);
+            notifyObservers();
+        }
+
+        return Collections.unmodifiableList(turnos);
     }
     
     public void registrarRecurso(String idRecurso) {

@@ -58,7 +58,7 @@ public class CoordinadorDespacho {
         return Collections.unmodifiableSet(estrategiasDisponibles);
     }
 
-    public boolean asignar(Turno turno) {
+    public boolean asignar(Turno turno) throws TurnoRechazadoException {
         if (turno == null) {
             return false;
         }
