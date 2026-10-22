@@ -10,6 +10,7 @@ public class Inicializador {
     public static final String DEFAULT_CONFIG = "config.properties";
     public static final String DEFAULT_RECURSOS = "recursos.txt";
     public static final String DEFAULT_ESTRATEGIA = "estrategia.txt";
+    public static final String DEFAULT_CRITERIO = "DIRECTA";
 
     public static KYU inicializar() throws IOException {
         return inicializar(DEFAULT_CONFIG, DEFAULT_RECURSOS, DEFAULT_ESTRATEGIA);
@@ -26,6 +27,9 @@ public class Inicializador {
         String criterio = leerCriterio(rutaEstrategia);
         SelectorEstrategia selector = new SelectorEstrategia();
         EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, coordinador.getEstrategiasDisponibles());
+        if (estrategiaElegida == null) {
+            estrategiaElegida = selector.seleccionarEstrategia(DEFAULT_CRITERIO, coordinador.getEstrategiasDisponibles());
+        }
 
         coordinador.setEstrategia(estrategiaElegida);
 
@@ -53,6 +57,6 @@ public class Inicializador {
                 return contenido;
             }
         }
-        return "DIRECTA";
+        return DEFAULT_CRITERIO;
     }
 }
