@@ -14,18 +14,25 @@ cache:
 
 stages:
   - build
+  - test
   - publish
   - deploy
 
 build:
   stage: build
   script:
+    - gradle build -x test
     - gradle build
   artifacts:
     paths:
       - build/libs/*.jar
       - build/distributions/*.zip
       - build/reports/tests/test/
+
+test:
+  stage: test
+  script:
+    - gradle test
 
 publish:
   stage: publish
