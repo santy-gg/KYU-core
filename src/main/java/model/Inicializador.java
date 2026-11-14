@@ -24,11 +24,20 @@ public class Inicializador {
         KyuFactory factory = new KyuFactory();
         KYU kyu = factory.createKyu(rutaConfig, coordinador);
 
+        // 1. Validar que se haya cargado al menos un plugin
+        if (coordinador.getEstrategiasDisponibles().isEmpty()) {
+            throw new IllegalStateException("No se encontraron plugins de despacho en la carpeta plugins.");
+        }
+
         String criterio = leerCriterio(rutaEstrategia);
         SelectorEstrategia selector = new SelectorEstrategia();
         EstrategiaDespacho estrategiaElegida = selector.seleccionarEstrategia(criterio, coordinador.getEstrategiasDisponibles());
         if (estrategiaElegida == null) {
             estrategiaElegida = selector.seleccionarEstrategia(DEFAULT_CRITERIO, coordinador.getEstrategiasDisponibles());
+        }
+        // 2. Validar que haya quedado una estrategia válida (por si había plugins, pero ninguno coincidió)
+        if (estrategiaElegida == null) {
+            throw new IllegalStateException("No se encontró una estrategia válida para el criterio '" + criterio + "' ni para '" + DEFAULT_CRITERIO + "'.");
         }
 
         coordinador.setEstrategia(estrategiaElegida);
