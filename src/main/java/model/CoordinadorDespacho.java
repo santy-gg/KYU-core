@@ -5,7 +5,7 @@ import java.util.*;
 
 public class CoordinadorDespacho {
     private final List<Recurso> recursos;
-    private final Map<Recurso, Turno> asignaciones;
+    private final Map<Recurso, String> asignaciones;
     private final Set<EstrategiaDespacho> estrategiasDisponibles;
     private EstrategiaDespacho estrategia;
     private final List<Observer> observers;
@@ -58,23 +58,22 @@ public class CoordinadorDespacho {
         return Collections.unmodifiableSet(estrategiasDisponibles);
     }
 
-    public boolean asignar(Turno turno) throws TurnoRechazadoException {
-        if (turno == null) {
+    public boolean asignar(String idTurno) throws TurnoRechazadoException {
+        if (idTurno == null) {
             return false;
         }
 
-        Recurso recursoElegido = estrategia.despacharTurno(this.recursos, turno);
+        Recurso recursoElegido = estrategia.despacharTurno(this.recursos, idTurno);
         if (recursoElegido != null) {
             recursoElegido.ocupar();
-            turno.cambiarEstado();
-            asignaciones.put(recursoElegido, turno);
+            asignaciones.put(recursoElegido, idTurno);
             notifyObservers();
             return true;
         }
         return false;
     }
 
-    public Turno liberar(Recurso recurso) {
+    public String liberar(Recurso recurso) {
         if (recurso != null && asignaciones.containsKey(recurso)) {
             recurso.liberar();
             notifyObservers();
@@ -88,7 +87,7 @@ public class CoordinadorDespacho {
         return Collections.unmodifiableList(recursos);
     }
 
-    public Map<Recurso, Turno> getAsignaciones() {
+    public Map<Recurso, String> getAsignaciones() {
         return Collections.unmodifiableMap(asignaciones);
     }
 

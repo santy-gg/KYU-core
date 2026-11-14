@@ -1,7 +1,6 @@
 package model;
 
 import model.CoordinadorDespacho;
-import model.Turno;
 import model.Observer;
 
 import java.util.ArrayList;
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class KYU {
-    private final List<Turno> turnos;
+    private final List<String> turnos;
     private final CoordinadorDespacho coordinador;
 
     private final List<Observer> observers;
@@ -38,17 +37,17 @@ public class KYU {
     }
 
     public void agregarTurno(String idTurno) {
-        Turno turno = new Turno(idTurno);
-        this.turnos.add(turno);
+        Objects.requireNonNull(idTurno, "El id del turno no puede ser nulo");
+        this.turnos.add(idTurno);
         notifyObservers();
     }
 
-    public List<Turno> despachar() {
+    public List<String> despachar() {
         if (turnos.isEmpty()) {
             return Collections.unmodifiableList(turnos);
         }
 
-        Turno turnoActual = turnos.get(0);
+        String turnoActual = turnos.get(0);
         try {
             boolean asignado = coordinador.asignar(turnoActual);
             if (asignado) {
@@ -68,7 +67,7 @@ public class KYU {
         notifyObservers();
     }
     
-    public List<Turno> getTurnosEnEspera() {
+    public List<String> getTurnosEnEspera() {
         return Collections.unmodifiableList(turnos);
     }
 
