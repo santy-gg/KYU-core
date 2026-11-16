@@ -81,6 +81,12 @@ public class CoordinadorDespacho {
         }
         return null;
     }
+    
+    public List<Recurso> getRecursosLibres() {
+        return recursos.stream()
+                       .filter(recurso -> !asignaciones.containsKey(recurso))
+                       .toList();
+    }
 
     // Métodos de consulta (solo lectura para la UI)
     public List<Recurso> getRecursos() {

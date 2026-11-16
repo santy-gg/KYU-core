@@ -67,6 +67,12 @@ public class KYU {
         notifyObservers();
     }
     
+    public List<String> getRecursosLibres() {
+        return coordinador.getRecursosLibres().stream()
+                          .map(Recurso::getId)
+                          .toList();
+    }
+    
     public List<String> getTurnosEnEspera() {
         return Collections.unmodifiableList(turnos);
     }
