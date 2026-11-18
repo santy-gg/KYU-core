@@ -23,6 +23,8 @@ public class DespachoTurnosTest {
 
         kyu.registrarRecurso("R1");
         kyu.registrarRecurso("R2");
+        kyu.agregarTurno("T0");
+        kyu.despachar();
 
         kyu.agregarTurno("T1");
         kyu.agregarTurno("T2");
@@ -33,16 +35,15 @@ public class DespachoTurnosTest {
     void CA1_DespachoExitosoHaciaRecursoDisponible() {
     	kyu.despachar();
     	assertEquals(List.of("T2", "T3"), kyu.getTurnosEnEspera());
-    	assertEquals(1, kyu.getRecursosLibres().size());
+    	assertEquals(0, kyu.getRecursosLibres().size());
     }
 
     @Test
     void CA2_IntentoDeDespachoSinRecursosDisponibles() {
-        kyu.despachar(); // Despacha T1 hacia R1
-        kyu.despachar(); // Despacha T2 hacia R2, ocupando el último recurso libre
+        kyu.despachar(); // Despacha T1 hacia R2, ocupando el último recurso libre
         kyu.despachar(); // Intento de despacho sin recursos libres, la fila permanece igual 
 
-        assertEquals(List.of("T3"), kyu.getTurnosEnEspera());
+        assertEquals(List.of("T2", "T3"), kyu.getTurnosEnEspera());
         assertEquals(0, kyu.getRecursosLibres().size());
     }
 }

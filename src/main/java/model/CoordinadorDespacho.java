@@ -6,7 +6,6 @@ import java.util.*;
 public class CoordinadorDespacho {
     private final List<Recurso> recursos;
     private final Map<Recurso, String> asignaciones;
-    private final Set<EstrategiaDespacho> estrategiasDisponibles;
     private EstrategiaDespacho estrategia;
     private final List<Observer> observers;
     
@@ -16,16 +15,8 @@ public class CoordinadorDespacho {
         this.recursos = new ArrayList<>();
         this.asignaciones = new HashMap<>();
         this.observers = new ArrayList<>();
-        this.estrategiasDisponibles = new HashSet<>();
     }
     
-    public CoordinadorDespacho() {
-    	this.recursos = new ArrayList<>();
-        this.asignaciones = new HashMap<>();
-        this.observers = new ArrayList<>();
-        this.estrategiasDisponibles = new HashSet<>();
-    }
-
     public void attach(Observer observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
@@ -48,15 +39,9 @@ public class CoordinadorDespacho {
         notifyObservers();
     }
     
-    public void registrarEstrategiasDisponibles(Set<EstrategiaDespacho> estrategias) {
-        if (estrategias != null) {
-            this.estrategiasDisponibles.addAll(estrategias);
-        }
-    }
+  
     
-    public Set<EstrategiaDespacho> getEstrategiasDisponibles() {
-        return Collections.unmodifiableSet(estrategiasDisponibles);
-    }
+  
 
     public boolean asignar(String idTurno) throws TurnoRechazadoException {
         if (idTurno == null) {
@@ -99,9 +84,5 @@ public class CoordinadorDespacho {
 
     public EstrategiaDespacho getEstrategia() {
         return estrategia;
-    }
-    
-    public void setEstrategia(EstrategiaDespacho estrategia) {
-        this.estrategia = estrategia;
     }
 }
